@@ -1,20 +1,20 @@
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap");
 
 :root {
-  —color-text: #1f1b3d;
-  —color-muted: #625d82;
-  —color-background: #ffffff;
-  —color-soft: #f6effa;
-  —color-cream: #f6effa;
-  —color-primary: #2b2566;
-  —color-burgundy: #2b2566; /* اسم قديم، نشيلوه في الآخر */
-  —color-pink: #d98bef;
-  —color-yellow: #ffc857;
-  —color-border: #e9dff0;
+  --color-text: #1f1b3d;
+  --color-muted: #625d82;
+  --color-background: #ffffff;
+  --color-soft: #f6effa;
+  --color-cream: #f6effa;
+  --color-primary: #2b2566;
+  --color-burgundy: #2b2566; /* اسم قديم، نشيلوه في الآخر */
+  --color-pink: #d98bef;
+  --color-yellow: #ffc857;
+  --color-border: #e9dff0;
 
   font-family: Outfit, "Segoe UI", Arial, sans-serif;
-  color: var(—color-text);
-  background-color: var(—color-background);
+  color: var(--color-text);
+  background-color: var(--color-background);
   color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -46,7 +46,7 @@ img { display: block; max-width: 100%; }
 a { color: inherit; }
 
 :focus-visible {
-  outline: 3px solid var(—color-pink);
+  outline: 3px solid var(--color-pink);
   outline-offset: 3px;
 }
 

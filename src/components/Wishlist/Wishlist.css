@@ -1,7 +1,7 @@
 .wishlist { width: 100%; max-width: 900px; margin: 0 auto; padding: 40px 20px 64px; }
-.wishlist h1 { color: var(—color-primary); }
+.wishlist h1 { color: var(--color-primary); }
 .wishlist-books { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px; }
 .wishlist-book { display: flex; flex-direction: column; gap: 8px; }
 .wishlist-book .book-link { flex: 1; width: 100%; }
-.wishlist-book > button { padding: 8px; border: 1px solid var(—color-border); border-radius: 999px; background: #fff; color: var(—color-primary); }
-.wishlist-empty { padding: 48px 20px; background: var(—color-soft); border-radius: 16px; text-align: center; }
+.wishlist-book > button { padding: 8px; border: 1px solid var(--color-border); border-radius: 999px; background: #fff; color: var(--color-primary); }
+.wishlist-empty { padding: 48px 20px; background: var(--color-soft); border-radius: 16px; text-align: center; }

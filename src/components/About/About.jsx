@@ -32,7 +32,7 @@ function About() {
             </div>
 
             <div className="about-quote">
-                <span className="quote-mark">“</span>
+                <span className="quote-mark">"</span>
                 <p>
                     A book is a journey you can take
                     without leaving your favorite place.
