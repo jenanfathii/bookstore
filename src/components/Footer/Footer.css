@@ -1,0 +1,241 @@
+.site-footer {
+  position: relative;
+  margin-top: 40px;
+  padding: 0 0 25px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 55%, rgba(232, 91, 232, 0.18) 0 7%, transparent 7.3%),
+    var(--plum-deep);
+  color: #fff;
+}
+
+.footer-ribbon {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 20px;
+  background: var(--pink-soft);
+  color: var(--plum-deep);
+  text-align: center;
+}
+
+.footer-ribbon > span {
+  color: var(--pink);
+  font-size: 1.25rem;
+}
+
+.footer-ribbon p {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+}
+
+.footer-ribbon a {
+  color: var(--plum);
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.8fr) minmax(0, 1.4fr);
+  gap: 38px 55px;
+  padding-top: 48px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-brand-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 13px 13px 13px 4px;
+  background: rgba(232, 91, 232, 0.25);
+  font-size: 0.92rem;
+}
+
+.footer-brand-block > p {
+  max-width: 275px;
+  margin: 15px 0;
+  color: var(--blush);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.footer-discover-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pink);
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.footer-label {
+  margin: 0 0 13px;
+  color: var(--pink);
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+}
+
+.footer-bestsellers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.footer-book {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 12px;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  color: white;
+  text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.footer-book:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.footer-book img {
+  width: 44px;
+  height: 59px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.footer-book > span:nth-child(2) {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-book strong {
+  overflow: hidden;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.76rem;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+}
+
+.footer-book small {
+  overflow: hidden;
+  color: #fff;
+  font-size: 0.65rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.footer-book-arrow {
+  color: var(--pink);
+  font-size: 0.8rem;
+}
+
+.footer-bottom {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.footer-links a,
+.footer-copyright {
+  color: #fff;
+  font-size: 0.7rem;
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-ribbon a:hover,
+.footer-discover-link:hover {
+  color: #f27af0;
+}
+
+.footer-copyright {
+  white-space: nowrap;
+}
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-brand-block > p {
+    max-width: 440px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-ribbon {
+    flex-wrap: wrap;
+    gap: 6px 9px;
+    padding-block: 13px;
+  }
+
+  .footer-ribbon p {
+    font-size: 0.93rem;
+  }
+
+  .footer-bestsellers {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-main {
+    padding-top: 35px;
+  }
+
+  .footer-copyright {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-book {
+    transition: none;
+  }
+}

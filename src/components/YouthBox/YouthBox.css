@@ -1,99 +1,115 @@
 .youthbox-page {
-  background-color: #fffaf2;
-  color: #2c211b;
+  min-height: 65vh;
+  padding-bottom: 90px;
 }
 
 .youthbox-hero {
-  padding: 90px 60px 100px;
+  padding: clamp(55px, 8vw, 90px) 24px clamp(58px, 8vw, 88px);
+  background:
+    radial-gradient(circle at 13% 28%, white 0 7px, transparent 8px),
+    radial-gradient(circle at 86% 76%, rgba(255, 255, 255, 0.82) 0 10px, transparent 11px),
+    linear-gradient(120deg, var(--blush), #fff 50%, var(--pink-soft));
   text-align: center;
-  background-color: #f7f2e8;
 }
 
 .page-label {
-  color: #7a2638;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2.5px;
-  margin-bottom: 22px;
+  margin: 0 0 13px;
+  color: var(--pink-deep);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
 }
 
-.youthbox-hero h1,
-.contact-hero h1 {
-  color: #2c211b;
+.youthbox-hero h1 {
+  margin: 0 0 16px;
+  color: var(--ink);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(48px, 7vw, 78px);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -2px;
-  margin: 0 0 25px;
+  font-size: clamp(3rem, 7vw, 5rem);
+  letter-spacing: -0.05em;
+  line-height: 1;
 }
 
 .page-intro {
   max-width: 620px;
   margin: 0 auto;
-  color: #6b4632;
-  font-size: 17px;
-  line-height: 1.9;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.75;
 }
 
 .youthbox-content {
-  max-width: 1100px;
-  margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  gap: 36px;
-  padding: 80px 40px 100px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(250px, 0.75fr);
+  gap: 18px;
+  width: min(100% - 48px, 1040px);
+  margin: -24px auto 0;
 }
 
 .youthbox-card {
-  background-color: #ffffff;
-  border: 1px solid rgba(122, 38, 56, 0.12);
-  border-radius: 22px;
-  padding: 32px;
-  box-shadow: 0 20px 30px rgba(44, 33, 27, 0.05);
+  padding: clamp(24px, 4vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: white;
+  box-shadow: var(--shadow-md);
 }
 
 .youthbox-card h2,
-.youthbox-card h3,
-.contact-card h2 {
-  margin: 0 0 18px;
-  color: #2c211b;
+.youthbox-card h3 {
+  margin: 0 0 15px;
+  color: var(--ink);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(28px, 4vw, 40px);
-  font-weight: 500;
-  line-height: 1.25;
+  font-size: clamp(1.7rem, 3.5vw, 2.45rem);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
 }
 
-.youthbox-card p,
-.contact-card p {
-  color: #6b4632;
-  font-size: 16px;
-  line-height: 1.9;
+.youthbox-card h3 {
+  font-size: 1.55rem;
+}
+
+.youthbox-card p {
   margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.8;
 }
 
 .youthbox-card.accent {
-  background-color: #f0e5d7;
+  border-color: rgba(41, 38, 111, 0.18);
+  background: var(--lavender);
+  box-shadow: none;
 }
 
 .youthbox-card ul {
+  display: grid;
+  gap: 12px;
   margin: 0;
-  padding-left: 20px;
-  color: #2c211b;
-  line-height: 2;
+  padding: 0;
+  color: var(--ink-soft);
+  list-style: none;
+}
+
+.youthbox-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.youthbox-card li::before {
+  color: var(--pink-deep);
+  content: "✦";
 }
 
 @media (max-width: 700px) {
-  .youthbox-hero {
-    padding: 65px 22px 75px;
+  .youthbox-page {
+    padding-bottom: 62px;
   }
 
   .youthbox-content {
     grid-template-columns: 1fr;
-    padding: 60px 22px 70px;
-  }
-
-  .youthbox-card {
-    padding: 26px 22px;
+    width: min(100% - 36px, 1040px);
+    margin-top: -18px;
   }
 }

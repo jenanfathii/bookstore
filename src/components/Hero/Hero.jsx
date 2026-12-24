@@ -1,35 +1,39 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import books from "../../data/books";
 import "./Hero.css";
 
 function Hero() {
+    const [query, setQuery] = useState("");
+    const navigate = useNavigate();
+
+    const search = (e) => {
+        e.preventDefault();
+        navigate(`/books?q=${encodeURIComponent(query.trim())}`);
+    };
+
     return (
         <section className="hero">
-            <div className="hero-content">
-                <p className="eyebrow">Curated stories for curious minds</p>
-                <h1>Find Your Next Chapter.</h1>
-
-                <p className="hero-description">
-                    Discover beautifully written stories, timeless ideas, and unforgettable worlds that stay with you long after the last page.
-                </p>
-
-                <div className="hero-buttons">
-                    <Link to="/categories" className="primary-button">
-                        Browse Categories
-                    </Link>
-
-                    <Link to="/discover" className="secondary-button">
-                        Discover Your Next Read
-                    </Link>
-                </div>
+            <div>
+                <h1>Find your next chapter.</h1>
+                <p>Stories and ideas that stay with you long after the last page.</p>
+                <form className="hero-search" onSubmit={search}>
+                    <input
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                        placeholder="Title or author"
+                        aria-label="Search books"
+                    />
+                    <button type="submit">Search</button>
+                </form>
             </div>
 
-            <div className="hero-visual" aria-hidden="true">
-                <div className="hero-stack">
-                    <span className="book-spine book-spine-one" />
-                    <span className="book-spine book-spine-two" />
-                    <span className="book-spine book-spine-three" />
-                    <span className="book-spine book-spine-four" />
-                </div>
+            <div className="hero-covers">
+                {books.slice(0, 3).map((book) => (
+                    <Link key={book.id} to={`/book/${book.id}`}>
+                        <img src={book.image} alt={book.title} />
+                    </Link>
+                ))}
             </div>
         </section>
     );

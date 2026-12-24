@@ -1,21 +1,22 @@
-import { useState } from "react";
-import "./Books.css";
-import BookCard from "../BookCard/BookCard";
-import books from "../../data/books";
+import { useState } from “react”;
+import { useSearchParams } from “react-router-dom”;
+import BookCard from “../BookCard/BookCard”;
+import books from “../../data/books”;
+import “./Books.css”;
 
-function Books() {
-    const [searchTerm, setSearchTerm] = useState("");
-    const [selectedCategory, setSelectedCategory] = useState("All");
+const categories = [“All”, ...new Set(books.map((book) => book.category))];
 
-    const categories = ["All", ...new Set(books.map((book) => book.category))];
+function Books({ addToCart }) {
+    const [searchParams, setSearchParams] = useSearchParams();
+    const searchTerm = searchParams.get(“q”) || “”;
+    const [selectedCategory, setSelectedCategory] = useState(“All”);
+
+    const query = searchTerm.trim().toLowerCase();
 
     const filteredBooks = books.filter((book) => {
         const matchesCategory =
-            selectedCategory === "All" || book.category === selectedCategory;
-
-        const query = searchTerm.trim().toLowerCase();
+            selectedCategory === “All” || book.category === selectedCategory;
         const matchesSearch =
-            query === "" ||
             book.title.toLowerCase().includes(query) ||
             book.author.toLowerCase().includes(query);
 
@@ -23,32 +24,34 @@ function Books() {
     });
 
     return (
-        <main className="all-books">
-            <header className="all-books-header">
-                <p className="all-books-label">OUR COLLECTION</p>
-                <h1>Discover Your Next Read</h1>
-                <p>Explore our collection and find a book you'll love.</p>
+        <main className=“all-books”>
+            <header className=“all-books-header”>
+                <h1>Discover your next read</h1>
+                <p>Explore our collection and find a book you’ll love.</p>
             </header>
 
-            <div className="all-books-controls">
-                <label className="all-books-search" htmlFor="book-search">
-                    <span className="sr-only">Search books by title or author</span>
+            <div className=“all-books-controls”>
+                <label className=“all-books-search”>
+                    <span className=“sr-only”>Search books by title or author</span>
                     <input
-                        id="book-search"
-                        type="text"
-                        placeholder="Search by title or author..."
+                        type=“search”
+                        placeholder=“Search by title or author...”
                         value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
+                        onChange={(e) =>
+                            setSearchParams(
+                                e.target.value ? { q: e.target.value } : {},
+                                { replace: true }
+                            )
+                        }
                     />
                 </label>
 
-                <div className="all-books-categories" aria-label="Book categories">
+                <div className=“all-books-categories” aria-label=“Book categories”>
                     {categories.map((category) => (
                         <button
                             key={category}
-                            type="button"
-                            className={`all-books-category ${selectedCategory === category ? "is-active" : ""
-                                }`}
+                            type=“button”
+                            className={`all-books-category ${selectedCategory === category ? “is-active” : “”}`}
                             onClick={() => setSelectedCategory(category)}
                             aria-pressed={selectedCategory === category}
                         >
@@ -58,13 +61,13 @@ function Books() {
                 </div>
             </div>
 
-            <section className="all-books-grid" aria-live="polite">
+            <section className=“all-books-grid” aria-live=“polite”>
                 {filteredBooks.length > 0 ? (
                     filteredBooks.map((book) => (
-                        <BookCard key={book.id} book={book} />
+                        <BookCard key={book.id} book={book} addToCart={addToCart} />
                     ))
                 ) : (
-                    <div className="no-books">
+                    <div className=“no-books”>
                         <p>No books match your search or selected category.</p>
                         <span>Try another title, author, or filter.</span>
                     </div>

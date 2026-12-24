@@ -1,79 +1,55 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap");
 
 :root {
-  font-family: "Segoe UI", Roboto, Arial, sans-serif;
-  color: #2c211b;
-  background-color: #fffaf2;
-  color-scheme: light;
+  —color-text: #1f1b3d;
+  —color-muted: #625d82;
+  —color-background: #ffffff;
+  —color-soft: #f6effa;
+  —color-cream: #f6effa;
+  —color-primary: #2b2566;
+  —color-burgundy: #2b2566; /* اسم قديم، نشيلوه في الآخر */
+  —color-pink: #d98bef;
+  —color-yellow: #ffc857;
+  —color-border: #e9dff0;
 
+  font-family: Outfit, "Segoe UI", Arial, sans-serif;
+  color: var(—color-text);
+  background-color: var(—color-background);
+  color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  --color-text: #2c211b;
-  --color-muted: #6b4632;
-  --color-background: #fffaf2;
-  --color-cream: #f7f2e8;
-  --color-burgundy: #7a2638;
-  --color-border: #e8ded0;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  min-width: 320px;
-  min-height: 100%;
-  background-color: var(--color-background);
-}
+html { min-width: 320px; min-height: 100%; }
 
-body {
-  min-width: 320px;
-  min-height: 100vh;
-  margin: 0;
-  background-color: var(--color-background);
-  color: var(--color-text);
-}
+body { margin: 0; min-height: 100vh; }
 
 #root {
   width: 100%;
   min-height: 100vh;
-  margin: 0;
   display: flex;
   flex-direction: column;
-} 
-
-h1,
-h2,
-h3,
-h4,
-p {
-  margin-top: 0;
 }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
+h1, h2, h3, h4, p { margin-top: 0; }
 
-button {
-  cursor: pointer;
-}
+button, input, textarea, select { font: inherit; }
 
-img {
-  display: block;
-  max-width: 100%;
-}
+button { cursor: pointer; }
 
-a {
-  color: inherit;
+img { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(—color-pink);
+  outline-offset: 3px;
 }
 
 @media (max-width: 768px) {
-  html {
-    font-size: 15px;
-  }
+  html { font-size: 15px; }
 }

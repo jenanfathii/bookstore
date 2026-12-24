@@ -1,42 +1,132 @@
-.about-page { background-color: #fffaf2; color: #2c211b; }
-/* Hero section */ .about-hero { padding: 90px 60px 100px; text-align: center; background-color: #f7f2e8; }
-.about-label { color: #7a2638; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; margin-bottom: 22px; }
-.about-hero h1 { color: #2c211b; font-family: Georgia, "Times New Roman", serif; font-size: clamp(48px, 7vw, 78px); font-weight: 500; line-height: 1.08; letter-spacing: -2px; margin: 0 0 25px; }
-.about-intro { max-width: 600px; margin: 0 auto; color: #6b4632; font-size: 17px; line-height: 1.9; }
-/* Story section */ .about-story { display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; gap: 70px; max-width: 1100px; margin: 0 auto; padding: 90px 40px; }
-.about-story-content h2, .about-mission h2 { color: #2c211b; font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 4vw, 42px); font-weight: 500; line-height: 1.25; margin: 0 0 22px; }
-.about-story-content > p:last-child, .about-mission > p:last-child { color: #6b4632; font-size: 16px; line-height: 1.9; }
-.about-quote { padding: 35px; background-color: #f0e5d7; border-left: 4px solid #7a2638; }
-.quote-mark { display: block; color: #7a2638; font-family: Georgia, "Times New Roman", serif; font-size: 64px; line-height: 0.8; margin-bottom: 18px; }
-.about-quote p { color: #2c211b; font-family: Georgia, "Times New Roman", serif; font-size: 23px; line-height: 1.6; }
-/* Mission section */ .about-mission { padding: 75px 30px 90px; background-color: #7a2638; text-align: center; }
-.about-mission .about-label { color: #f0d7c7; }
-.about-mission h2 { max-width: 750px; margin: 0 auto 22px; color: #fffaf2; }
-.about-mission > p:last-child { max-width: 650px; margin: 0 auto; color: #f0e5d7; }
-/* Responsive layout */ @media (max-width: 700px) { .about-hero { padding: 65px 22px 75px; }
+.about-page {
+  overflow: hidden;
+  padding-bottom: 80px;
+}
+
+.about-hero {
+  position: relative;
+  padding: clamp(58px, 9vw, 108px) 24px clamp(76px, 10vw, 120px);
+  background:
+    radial-gradient(circle at 15% 28%, rgba(255, 255, 255, 0.8) 0 7px, transparent 8px),
+    radial-gradient(circle at 85% 70%, rgba(255, 255, 255, 0.72) 0 12px, transparent 13px),
+    linear-gradient(120deg, var(--blush), #fff 50%, var(--pink-soft));
+  text-align: center;
+}
+
+.about-label {
+  margin: 0 0 14px;
+  color: var(--pink-deep);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+}
+
 .about-hero h1 {
-    letter-spacing: -1px;
+  margin: 0 0 22px;
+  font-size: clamp(3rem, 8vw, 6rem);
+  letter-spacing: -0.06em;
+  line-height: 0.98;
 }
 
 .about-intro {
-    font-size: 15px;
+  max-width: 610px;
+  margin: 0 auto;
+  color: var(--ink-soft);
+  font-size: 1.08rem;
+  line-height: 1.8;
 }
 
 .about-story {
-    grid-template-columns: 1fr;
-    gap: 35px;
-    padding: 60px 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.75fr);
+  align-items: center;
+  gap: clamp(34px, 7vw, 90px);
+  width: min(100% - 48px, 1040px);
+  margin: 0 auto;
+  padding: 82px 0;
+}
+
+.about-story-content h2,
+.about-mission h2 {
+  margin: 0 0 18px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+.about-story-content > p:last-child,
+.about-mission > p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.85;
 }
 
 .about-quote {
-    padding: 28px;
+  position: relative;
+  padding: 34px;
+  border: 1px solid rgba(41, 38, 111, 0.16);
+  border-radius: 25px;
+  background: var(--lavender);
+  box-shadow: var(--shadow-sm);
+  transform: rotate(1deg);
+}
+
+.quote-mark {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--pink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 4.5rem;
+  line-height: 0.8;
 }
 
 .about-quote p {
-    font-size: 21px;
+  margin: 0;
+  color: var(--plum-deep);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  line-height: 1.4;
 }
 
 .about-mission {
-    padding: 60px 22px 70px;
+  width: min(100% - 48px, 1040px);
+  margin: 0 auto;
+  padding: clamp(36px, 6vw, 66px);
+  border-radius: 30px;
+  background: var(--plum);
+  text-align: center;
 }
+
+.about-mission .about-label {
+  color: var(--pink);
+}
+
+.about-mission h2 {
+  max-width: 720px;
+  margin-inline: auto;
+  color: white;
+}
+
+.about-mission > p:last-child {
+  max-width: 650px;
+  margin-inline: auto;
+  color: #fff;
+}
+
+@media (max-width: 700px) {
+  .about-story {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 56px 0;
+  }
+
+  .about-quote {
+    padding: 28px;
+  }
+
+  .about-mission {
+    width: min(100% - 36px, 1040px);
+    border-radius: 23px;
+  }
 }

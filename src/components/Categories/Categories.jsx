@@ -55,7 +55,7 @@ const categoryIcons = {
     ),
 };
 
-function Categories({ books }) {
+function Categories({ books, addToCart }) {
     const categories = ["All", ...new Set(books.map((book) => book.category))];
     const [selectedCategory, setSelectedCategory] = useState("All");
 
@@ -72,9 +72,9 @@ function Categories({ books }) {
     return (
         <main className="categories-library">
             <header className="categories-header">
-                <p className="categories-label">FIND YOUR NEXT READ</p>
-                <h1>Explore the Library</h1>
-                <p>Browse the shelves and discover your next favorite story.</p>
+                <p className="categories-label">A SHELF FOR EVERY MOOD</p>
+                <h1>Pick your next <em>chapter.</em></h1>
+                <p>From faraway worlds to fresh perspectives, there’s a little something for every kind of reader.</p>
             </header>
 
             <div className="categories-list" aria-label="Book categories">
@@ -106,18 +106,24 @@ function Categories({ books }) {
                 {categoryBooks.length > 0 ? (
                     categoryBooks.map(({ category, books: sectionBooks }) => (
                         <section key={category} className="library-shelf-section">
-                            <div className="library-shelf-label">{category.toUpperCase()}</div>
+                            <header className="category-shelf-heading">
+                                <div>
+                                    <p className="categories-label">YOUR NEXT READ</p>
+                                    <h2>{category}</h2>
+                                </div>
+                                <span>{sectionBooks.length} {sectionBooks.length === 1 ? "book" : "books"}</span>
+                            </header>
                             <div className="library-shelf">
                                 {sectionBooks.map((book) => (
                                     <div className="library-book-slot" key={book.id}>
-                                        <BookCard book={book} />
+                                        <BookCard book={book} addToCart={addToCart} />
                                     </div>
                                 ))}
                             </div>
                         </section>
                     ))
                 ) : (
-                    <p className="no-category-books">No books found in this category yet.</p>
+                    <p className="no-category-books">No books on this shelf yet.</p>
                 )}
             </div>
         </main>
