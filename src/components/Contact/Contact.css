@@ -1,4 +1,4 @@
-.contact-page { width: calc(100% - 32px); max-width: 640px; margin: 48px auto; padding: 56px 24px; text-align: center; background: var(—color-soft); border-radius: 28px; border-top: 10px solid var(—color-pink); }
-.contact-page h1 { color: var(—color-primary); font-size: clamp(30px, 5vw, 44px); }
-.contact-page p { color: var(—color-muted); }
-.contact-page a { display: inline-block; margin-top: 8px; padding: 12px 28px; background: var(—color-primary); color: #fff; border-radius: 999px; text-decoration: none; font-weight: 700; }
+.contact-page { width: calc(100% - 32px); max-width: 640px; margin: 48px auto; padding: 56px 24px; text-align: center; background: var(--color-soft); border-radius: 28px; border-top: 10px solid var(--color-pink); }
+.contact-page h1 { color: var(--color-primary); font-size: clamp(30px, 5vw, 44px); }
+.contact-page p { color: var(--color-muted); }
+.contact-page a { display: inline-block; margin-top: 8px; padding: 12px 28px; background: var(--color-primary); color: #fff; border-radius: 999px; text-decoration: none; font-weight: 700; }

@@ -2,11 +2,44 @@
 .hero h1 { margin-bottom: 16px; color: var(--color-primary); font-size: clamp(36px, 5vw, 64px); font-weight: 800; line-height: 1.05; }
 .hero p { color: var(--color-muted); font-size: 18px; }
 .hero-search { display: flex; max-width: 440px; padding: 5px; background: #fff; border: 2px solid var(--color-primary); border-radius: 999px; }
-.hero-search input { flex: 1; min-width: 0; padding: 8px 14px; border: 0; background: transparent; }
-.hero-search button { padding: 10px 22px; border: 0; border-radius: 999px; background: var(--color-primary); color: #fff; }
-.hero-covers { display: flex; justify-content: center; }
-.hero-covers a { width: 34%; margin-left: -4%; transform: rotate(-7deg); }
-.hero-covers a:nth-child(2) { z-index: 1; transform: translateY(-14px); }
-.hero-covers a:nth-child(3) { transform: rotate(7deg); }
-.hero-covers img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; box-shadow: 0 14px 30px rgba(43, 37, 102, 0.25); }
-@media (max-width: 760px) { .hero { grid-template-columns: 1fr; margin: 12px; padding: 32px 20px; } }
+.hero-search input { flex: 1;
+     min-width: 0;
+      padding: 8px 14px; border: 0;
+       background: transparent; }
+.hero-search button {
+     padding: 10px 22px; 
+    border: 0; 
+    border-radius: 999px;
+     background: var(--color-primary);
+      color: #fff; }
+
+.hero-covers { 
+    display: flex;
+     justify-content: center;
+     }
+.hero-covers a {
+     width: 34%;
+     margin-left: -4%;
+      transform: rotate(-7deg); 
+    }
+.hero-covers a:nth-child(2) {
+     z-index: 1;
+     transform: translateY(-14px);
+     }
+.hero-covers a:nth-child(3) { 
+    transform: rotate(7deg);
+ }
+.hero-covers img { 
+    width: 100%;
+     aspect-ratio: 2 / 3;
+      object-fit: cover; 
+      border-radius: 10px;
+       box-shadow: 0 14px 30px rgba(43, 37, 102, 0.25);
+     }
+@media (max-width: 760px) {
+     .hero { grid-template-columns: 1fr;
+         margin: 12px;
+          padding: 32px 20px; }
+         }
+@media (max-width: 760px) {
+     .hero { grid-template-columns: minmax(0, 1fr); } }
