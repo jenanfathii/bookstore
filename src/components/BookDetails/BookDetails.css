@@ -1,12 +1,28 @@
 .book-details { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 48px; width: 100%; max-width: 900px; margin: 40px auto; padding: 20px; }
 .book-details img { width: min(280px, 100%);
    border-radius: 12px; 
-   box-shadow: 0 14px 30px rgba(43, 37, 102, 0.2); }
-.book-details h1 { margin-bottom: 8px; color: var(--color-primary); }
+   box-shadow: 0 14px 30px #2b256633; }
+.book-details h1 { margin-bottom: 8px;
+   color: var(--color-primary); }
 .details-author { color: var(--color-muted); }
 .details-price { color: var(--color-primary); font-size: 28px; font-weight: 800; }
 .details-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.details-actions button { padding: 12px 22px; border: 2px solid var(--color-primary); border-radius: 999px; font-weight: 700; }
-.details-add { background: var(--color-primary);
+
+.details-actions button {
+   padding: 12px 22px;
+   border: 2px solid var(--color-primary);
+    border-radius: 999px;
+     font-weight: 700; }
+
+.details-add { 
+  background: var(--color-primary);
    color: #fff; }
-.details-wish { background: #fff; color: var(--color-primary); }
+
+.details-wish {
+   background: #fff;
+   color: var(--color-primary); }
+
+.details-description {
+  max-width: 420px;
+  line-height: 1.7;
+}

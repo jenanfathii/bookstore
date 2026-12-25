@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./Categories.css";
 import BookCard from "../BookCard/BookCard";
-
+import { useSearchParams } from "react-router-dom";
 const categoryIcons = {
     All: (
         <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -57,7 +57,8 @@ const categoryIcons = {
 
 function Categories({ books, addToCart }) {
     const categories = ["All", ...new Set(books.map((book) => book.category))];
-    const [selectedCategory, setSelectedCategory] = useState("All");
+   const [searchParams] = useSearchParams();
+const [selectedCategory, setSelectedCategory] = useState(searchParams.get("category") || "All");
 
     const visibleCategories =
         selectedCategory === "All"

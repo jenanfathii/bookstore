@@ -22,7 +22,7 @@ function Bookshelf({ addToCart }) {
                 <h2>Browse by category</h2>
                 <div className="category-grid">
                     {categories.map(([name, description]) => (
-                        <Link key={name} to="/categories" className="category-card">
+                        <Link key={name} to={`/categories?category=${name}`} className="category-card">
                             <h3>{name}</h3>
                             <p>{description}</p>
                         </Link>

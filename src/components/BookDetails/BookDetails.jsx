@@ -32,6 +32,7 @@ function BookDetails({ addToCart, wishlist, setWishlist }) {
                 <h1>{book.title}</h1>
                 <p className="details-author">{book.author} · {book.category}</p>
                 <p className="details-price">{book.price} LYD</p>
+               <p className="details-description">{book.description}</p>
                 <div className="details-actions">
                     <button type="button" className="details-add" onClick={() => addToCart(book)}>
                         Add to Cart

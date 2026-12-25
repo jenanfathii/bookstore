@@ -53,3 +53,19 @@ a { color: inherit; }
 @media (max-width: 768px) {
   html { font-size: 15px; }
 }
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  padding: 12px 24px;
+  background: #2b2566;
+  color: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(43, 37, 102, 0.3);
+}
+.not-found {
+  padding: 80px 20px;
+  text-align: center;
+}
