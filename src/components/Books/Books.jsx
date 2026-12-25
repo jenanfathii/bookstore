@@ -10,7 +10,7 @@ function Books({ addToCart }) {
     const [searchParams, setSearchParams] = useSearchParams();
     const searchTerm = searchParams.get("q") || "";
     const [selectedCategory, setSelectedCategory] = useState("All");
-
+const [sort, setSort] = useState("default");
     const query = searchTerm.trim().toLowerCase();
 
     const filteredBooks = books.filter((book) => {
@@ -22,7 +22,11 @@ function Books({ addToCart }) {
 
         return matchesCategory && matchesSearch;
     });
-
+const sortedBooks = [...filteredBooks].sort((a, b) => {
+    if (sort === "low") return a.price - b.price;
+    if (sort === "high") return b.price - a.price;
+    return 0;
+});
     return (
         <main className="all-books">
             <header className="all-books-header">
@@ -45,7 +49,11 @@ function Books({ addToCart }) {
                         }
                     />
                 </label>
-
+<select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort books">
+    <option value="default">Default order</option>
+    <option value="low">Price: low to high</option>
+    <option value="high">Price: high to low</option>
+</select>
                 <div className="all-books-categories" aria-label="Book categories">
                     {categories.map((category) => (
                         <button
@@ -63,7 +71,7 @@ function Books({ addToCart }) {
 
             <section className="all-books-grid" aria-live="polite">
                 {filteredBooks.length > 0 ? (
-                    filteredBooks.map((book) => (
+                    sortedBooks.map((book) => (
                         <BookCard key={book.id} book={book} addToCart={addToCart} />
                     ))
                 ) : (

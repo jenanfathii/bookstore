@@ -15,6 +15,7 @@ import Contact from "./components/Contact/Contact";
 import About from "./components/About/About";
 import books from "./data/books";
 import Footer from "./components/Footer/Footer";
+import { WishlistContext } from "./WishListContext";
 const load = (key) => {
   try {
     return JSON.parse(localStorage.getItem(key)) || [];
@@ -82,6 +83,7 @@ useEffect(() => {
     );
 
   return (
+    <WishlistContext.Provider value={{ wishlist, setWishlist}}>
     <BrowserRouter>
     <ScrollToTop />
       <Navbar cart={cart} wishlist={wishlist} />
@@ -103,6 +105,7 @@ useEffect(() => {
     {message && <div className="toast">{message}</div>}
 </div>
     </BrowserRouter>
+    </WishlistContext.Provider>
   );
 }
 
