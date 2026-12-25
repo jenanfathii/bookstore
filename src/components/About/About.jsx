@@ -9,7 +9,7 @@ function About() {
 
         <p className="about-intro">
             Every book opens a door to a new world.
-            We created DigitalBookStore to help you
+            Chapter One is here to help you
             discover stories, explore ideas, and find
             your next favorite read.
         </p>
@@ -22,7 +22,7 @@ function About() {
                 <h2>More than just a bookstore.</h2>
 
                 <p>
-                    DigitalBookStore is an online space
+                    Chapter One is an online space
                     for curious minds and passionate readers.
                     Whether you love getting lost in fiction,
                     discovering new perspectives, or learning
@@ -32,7 +32,7 @@ function About() {
             </div>
 
             <div className="about-quote">
-                <span className="quote-mark">“</span>
+                <span className="quote-mark">"</span>
                 <p>
                     A book is a journey you can take
                     without leaving your favorite place.

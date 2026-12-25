@@ -16,8 +16,7 @@ function YouthBox() {
                     <p className="page-label">COMING SOON</p>
                     <h2>Fresh finds for curious readers.</h2>
                     <p>
-                        This placeholder page is ready for the Youth Box marketplace experience.
-                        It keeps the brand style consistent while the secondhand browsing flow is developed.
+Youth Box is on its way: a place to find gently loved books at friendly prices.
                     </p>
                 </div>
 
