@@ -5,7 +5,6 @@ const links = [
     ["/", "Home"],
     ["/books", "Books"],
     ["/discover", "Discover"],
-    ["/categories", "Categories"],
     ["/youth-box", "Youth Box"],
     ["/contact", "Contact"],
     ["/about", "About"],

@@ -7,7 +7,6 @@ import Bookshelf from "./components/Bookshelf/Bookshelf";
 import Books from "./components/Books/Books";
 import BookDetails from "./components/BookDetails/BookDetails";
 import Discover from "./components/Discover/Discover";
-import Categories from "./components/Categories/Categories";
 import Cart from "./components/Cart/Cart";
 import Wishlist from "./components/Wishlist/Wishlist";
 import YouthBox from "./components/YouthBox/YouthBox";
@@ -92,7 +91,6 @@ useEffect(() => {
         <Route path="/books" element={<Books addToCart={addToCart} />} />
         <Route path="/book/:id" element={<BookDetails addToCart={addToCart} wishlist={wishlist} setWishlist={setWishlist} />} />
         <Route path="/discover" element={<Discover addToCart={addToCart} />} />
-        <Route path="/categories" element={<Categories books={books} addToCart={addToCart} />} />
         <Route path="/cart" element={<Cart cart={cart} removeFromCart={removeFromCart} updateQuantity={updateQuantity} />} />
         <Route path="/wishlist" element={<Wishlist wishlist={wishlist} setWishlist={setWishlist} />} />
         <Route path="/youth-box" element={<YouthBox />} />

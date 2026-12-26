@@ -42,7 +42,6 @@ function Footer() {
                     <nav className="footer-links" aria-label="Footer navigation">
                         <Link to="/">Home</Link>
                         <Link to="/books">Bookshop</Link>
-                        <Link to="/categories">Categories</Link>
                         <Link to="/discover">Discover</Link>
                         <Link to="/youth-box">Youth Box</Link>
                         <Link to="/contact">Contact</Link>

@@ -3,15 +3,21 @@ import { useSearchParams } from "react-router-dom";
 import BookCard from "../BookCard/BookCard";
 import books from "../../data/books";
 import "./Books.css";
-
+import categoryIcons from "./CategoryIcons";
 const categories = ["All", ...new Set(books.map((book) => book.category))];
 
 function Books({ addToCart }) {
     const [searchParams, setSearchParams] = useSearchParams();
     const searchTerm = searchParams.get("q") || "";
-    const [selectedCategory, setSelectedCategory] = useState("All");
+   const selectedCategory = searchParams.get("category") || "All";
 const [sort, setSort] = useState("default");
-    const query = searchTerm.trim().toLowerCase();
+  const updateParam = (key, value) => {
+    const next = new URLSearchParams(searchParams);
+    if (value && value !== "All") next.set(key, value);
+    else next.delete(key);
+    setSearchParams(next, { replace: true });
+};
+const query = searchTerm.trim().toLowerCase();
 
     const filteredBooks = books.filter((book) => {
         const matchesCategory =
@@ -41,12 +47,7 @@ const sortedBooks = [...filteredBooks].sort((a, b) => {
                         type="search"
                         placeholder="Search by title or author..."
                         value={searchTerm}
-                        onChange={(e) =>
-                            setSearchParams(
-                                e.target.value ? { q: e.target.value } : {},
-                                { replace: true }
-                            )
-                        }
+                      onChange={(e) => updateParam("q", e.target.value)}
                     />
                 </label>
 <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort books">
@@ -57,14 +58,15 @@ const sortedBooks = [...filteredBooks].sort((a, b) => {
                 <div className="all-books-categories" aria-label="Book categories">
                     {categories.map((category) => (
                         <button
-                            key={category}
-                            type="button"
-                            className={`all-books-category ${selectedCategory === category ? "is-active" : ""}`}
-                            onClick={() => setSelectedCategory(category)}
-                            aria-pressed={selectedCategory === category}
-                        >
-                            {category}
-                        </button>
+    key={category}
+    type="button"
+    className={`all-books-category ${selectedCategory === category ? "is-active" : ""}`}
+    onClick={() => updateParam("category", category)}
+    aria-pressed={selectedCategory === category}
+>
+    {categoryIcons[category] ?? categoryIcons.default}
+    <span>{category}</span>
+</button>
                     ))}
                 </div>
             </div>
