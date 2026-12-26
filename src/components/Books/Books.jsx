@@ -3,9 +3,9 @@ import { useSearchParams } from "react-router-dom";
 import BookCard from "../BookCard/BookCard";
 import books from "../../data/books";
 import "./Books.css";
-import categoryIcons from "./CategoryIcons";
-const categories = ["All", ...new Set(books.map((book) => book.category))];
 
+
+const categories = [...new Set(["All", ...books.map((book) => book.category), "Horror", "Crime", "Manga", "Romance"])];
 function Books({ addToCart }) {
     const [searchParams, setSearchParams] = useSearchParams();
     const searchTerm = searchParams.get("q") || "";
@@ -64,8 +64,7 @@ const sortedBooks = [...filteredBooks].sort((a, b) => {
     onClick={() => updateParam("category", category)}
     aria-pressed={selectedCategory === category}
 >
-    {categoryIcons[category] ?? categoryIcons.default}
-    <span>{category}</span>
+    {category}
 </button>
                     ))}
                 </div>

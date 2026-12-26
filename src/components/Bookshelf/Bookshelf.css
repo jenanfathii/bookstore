@@ -27,4 +27,19 @@
       color: var(--color-border);
        font-size: 14px; }
 .view-all { margin-top: 32px; text-align: center; }
-.view-all a { display: inline-block; padding: 12px 28px; border-radius: 999px; background: #2b2566; color: #ffffff; text-decoration: none; }
+.view-all a { 
+    display: inline-block; 
+    padding: 12px 28px;
+     border-radius: 999px;
+      background: #2b2566;
+       color: #ffffff; 
+       text-decoration: none;
+     }
+.category-card svg { 
+    width: 44px;
+     height: 44px; 
+     margin-bottom: 10px;
+      fill: none;
+       stroke: #d98bef;
+        stroke-width: 2.5; 
+    }

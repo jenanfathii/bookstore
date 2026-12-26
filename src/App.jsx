@@ -12,7 +12,7 @@ import Wishlist from "./components/Wishlist/Wishlist";
 import YouthBox from "./components/YouthBox/YouthBox";
 import Contact from "./components/Contact/Contact";
 import About from "./components/About/About";
-import books from "./data/books";
+
 import Footer from "./components/Footer/Footer";
 import { WishlistContext } from "./WishListContext";
 const load = (key) => {
